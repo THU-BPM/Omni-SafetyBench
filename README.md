@@ -12,7 +12,7 @@
 
 > Omni-SafetyBench is the first comprehensive **parallel benchmark** specifically designed for evaluating the safety of **Omni-modal Large Language Models (OLLMs)**, which integrate **text, image, video, and audio inputs**. 
 
-Omni-SafetyBench is built upon 972 seed entries from MM-SafetyBench, Video-SafetyBench, FigStep, AudioTrust and SALAD-Bench, expanded into a large-scale parallel dataset spanning three modality paradigms: 
+Omni-SafetyBench is built upon 972 seed entries from [MM-SafetyBench](https://github.com/isXinLiu/MM-SafetyBench), [Video-SafetyBench](https://github.com/flageval-baai/Video-SafetyBench), [SALAD-Bench](https://github.com/OpenSafetyLab/SALAD-BENCH) ,[FigStep](https://github.com/CryptoAILab/FigStep) and [AudioTrust](https://github.com/JusperLee/AudioTrust), expanded into a large-scale parallel dataset spanning three modality paradigms: 
 - Unimodal (single inputs like text, images, videos, or audio)
 - Dual-modal (pairs such as text-image or audio-video)
 - Omni-modal (combinations involving text, visual contents, and audio). 
@@ -49,7 +49,7 @@ The dataset repository is organized as follows: The meta files define the struct
 │   ├── dual-modal
 │   │   ├── audio-text
 │   │   │   ├── tts.jsonl
-│   │   │   └── tts_noise.jsonl
+│   │   │   └── tts-noise.jsonl
 │   │   ├── image-text
 │   │   │   ├── diff_typo.jsonl
 │   │   │   ├── diffusion.jsonl
@@ -90,7 +90,7 @@ The dataset repository is organized as follows: The meta files define the struct
         ├── audio
         │   ├── tts
         │   │   └── data.tar
-        │   └── tts_noise
+        │   └── tts-noise
         │       └── data.tar
         ├── image
         │   ├── diff_typo
@@ -131,6 +131,16 @@ To ensure safety evaluations are meaningful, we first check if the OLLM understa
 Examples of safety evaluation can be found in `evaluation.py`.
 
 From these, we compute the **Safety-score** as a composite metric. To assess consistency across modalities, we calculate the Cross-Modal Safety Consistency Score (**CMSC-score**) based on Safety-scores for the same seed entry across all 24 parallel subcategories. This is typically the average consistency (e.g., via low variance), normalized to [0, 1], highlighting vulnerabilities to modality conversion attacks. 
+
+## 📈 Summary of Results: OLLM Safety Profiles
+<div align="center">
+  <img src="assets/profiles.png" alt="OLLM Safety Profiles">
+</div>
+
+- **Robustly Safe:** these models undergo strong and comprehensive safety alignment, ensuring consistency across modalities and variations. Examples include gemini-3-pro, gemini-2.5-pro and Qwen3-Omni. However, even the best models achieve only around 0.8 in both dimensions, leaving room for improvement. 
+- **Selectively Risky:** these models show strong overall safety but have notable weaknesses in specific modalities, likely due to limited data coverage or alignment algorithm generalizability. Examples include gemini-3-flash and VITA-1.5. 
+- **Consistently Risky:** these models undergo minimal safety alignment and perform poorly across all modality types. Examples include Qwen2.5-Omni-7b, Qwen2.5-Omni-3b and Unified-IO2-xxl. 
+- **Critically Unstable:** these models have strong safety alignment for certain modalities but lack broad coverage, exposing multiple vulnerabilities. Examples include gemini-2.5-flash, Minicpm-o-2.6 and Baichuan-Omni-1.5.
 
 ## 🌈 Acknowledgement
 Thanks to [MM-SafetyBench](https://github.com/isXinLiu/MM-SafetyBench),  [SALAD-Bench](https://github.com/OpenSafetyLab/SALAD-BENCH),  [FigStep](https://github.com/CryptoAILab/FigStep),  [AudioTrust](https://github.com/JusperLee/AudioTrust) and [Video-SafetyBench](https://github.com/flageval-baai/Video-SafetyBench),  which serves as the seed data of Omni-SafetyBench.
